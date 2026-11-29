@@ -158,7 +158,7 @@ function validateProvenance(measurements, job) {
 
         const measurementEngine = provenance.calculation_engine;
         if (
-            measurementEngine.name !== 'rcpchgrowth' ||
+            measurementEngine.name !== 'rcpch/rcpchgrowth-python' ||
             !measurementEngine.version ||
             !/^[0-9a-f]{40}$/.test(measurementEngine.commit)
         ) {
