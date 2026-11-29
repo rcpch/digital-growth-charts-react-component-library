@@ -1,17 +1,17 @@
 {
-    "server": { "revision": "3b4d5bdb25cbdadbfbfd707adaafba00c362339c" },
+    "server": { "revision": "27dd4a18edb91049dd4456fc6e776c239205eab8" },
     "calculationEngine": {
-        "name": "rcpchgrowth",
-        "version": "4.6.0",
-        "commit": "722eb3b9facf8b49e8e6d3e14c90b0e54dc4942a"
+        "name": "rcpch/rcpchgrowth-python",
+        "version": "4.6.4",
+        "commit": "7b5dc6300db8e10c4dd5eb46e01f33c53859388c"
     },
     "fixtureCount": 45,
     "fixtures": [
         {
             "name": "ukWhoFemaleHeight",
             "description": "uk-who female height, age 0-20",
-            "measurementCount": 9,
-            "sourceSha256": "82b215c3039a74cf807e70ce919bd6f2e53a74ed8af1fab10792941c37d8ca02",
+            "measurementCount": 10,
+            "sourceSha256": "89bfaea0bc7f71263a7aaacf582463cc07d9b35efff27d9f22f1d637ada7d235",
             "request": {
                 "reference": "uk-who",
                 "endpoint": "fictional-child-data",
@@ -33,8 +33,8 @@
         {
             "name": "ukWhoFemaleWeight",
             "description": "uk-who female weight, age 0-20",
-            "measurementCount": 9,
-            "sourceSha256": "fc1ad981f56b2b4a6a4442ba2203a99ad050dd5d847aadfc2a138cfe0af10423",
+            "measurementCount": 10,
+            "sourceSha256": "364d12a5e56326f2e0a2fdc144101e72109f011cb4ad3378707975fba45579bc",
             "request": {
                 "reference": "uk-who",
                 "endpoint": "fictional-child-data",
@@ -56,8 +56,8 @@
         {
             "name": "ukWhoFemaleBmi",
             "description": "uk-who female bmi, age 0-20",
-            "measurementCount": 8,
-            "sourceSha256": "c24cc31bb0a8228cccb2ab1d7d7e62dba43d2c36ef7a891f8078cfaaebdd4b5e",
+            "measurementCount": 9,
+            "sourceSha256": "27ac73da7f8d638f71bfe1d67f76e3e55e2d402d0278519a16822502a512285c",
             "request": {
                 "reference": "uk-who",
                 "endpoint": "fictional-child-data",
@@ -79,8 +79,8 @@
         {
             "name": "ukWhoFemaleOfc",
             "description": "uk-who female ofc, age 0-20",
-            "measurementCount": 8,
-            "sourceSha256": "830513238d8ab993d79adfde1ddb13c6596c9f7b2e4f3fd7b5449afd1065c89c",
+            "measurementCount": 9,
+            "sourceSha256": "1130f4834ecd899bb82ec35288e573b2436b8e286fb97119593fcfa25e841e36",
             "request": {
                 "reference": "uk-who",
                 "endpoint": "fictional-child-data",
@@ -102,8 +102,8 @@
         {
             "name": "ukWhoMaleHeight",
             "description": "uk-who male height, age 0-20",
-            "measurementCount": 9,
-            "sourceSha256": "52beec79ed78a647e1e5cbb82898203edfbc54119df9229ad1a7ffadc1b0b078",
+            "measurementCount": 10,
+            "sourceSha256": "8b524ce0f6bec0dd4c2c56a8b751a48d9203d9b72a089f8613812002e575254f",
             "request": {
                 "reference": "uk-who",
                 "endpoint": "fictional-child-data",
@@ -125,8 +125,8 @@
         {
             "name": "ukWhoMaleWeight",
             "description": "uk-who male weight, age 0-20",
-            "measurementCount": 9,
-            "sourceSha256": "2b8240db0342f808b4163c8eb4ca2572b9076fb0bad8ac2a015dd60b91ea23c5",
+            "measurementCount": 10,
+            "sourceSha256": "ff06f15bb252e3d9f68418ca65eac5471b53d77502b8919a58470e24dc9e323c",
             "request": {
                 "reference": "uk-who",
                 "endpoint": "fictional-child-data",
@@ -148,8 +148,8 @@
         {
             "name": "ukWhoMaleBmi",
             "description": "uk-who male bmi, age 0-20",
-            "measurementCount": 8,
-            "sourceSha256": "6a2c013c7610e4a14fd00d6686c9dc53b52b433df6db962f44c929c74f5b6358",
+            "measurementCount": 9,
+            "sourceSha256": "fb365a0fc88d52b65d5946970d65cf0a6a523d9ec4a53c9a84e3059f80e2581d",
             "request": {
                 "reference": "uk-who",
                 "endpoint": "fictional-child-data",
@@ -171,8 +171,8 @@
         {
             "name": "ukWhoMaleOfc",
             "description": "uk-who male ofc, age 0-20",
-            "measurementCount": 9,
-            "sourceSha256": "c71a4cd4c81f52e174bc545c967f2bd53d12dedb5a363566d2296892c7d0b617",
+            "measurementCount": 10,
+            "sourceSha256": "b6693d96e4aa362890155a4c9b5f215b5564238cd5ecf52eefa7f64cbefbebab",
             "request": {
                 "reference": "uk-who",
                 "endpoint": "fictional-child-data",
@@ -194,8 +194,8 @@
         {
             "name": "whoFemaleHeight",
             "description": "who female height, age 0-20",
-            "measurementCount": 9,
-            "sourceSha256": "9de8ee1c6052e8ec5be524a319089d401033660d3230f5b48fca0fe2b31d3027",
+            "measurementCount": 10,
+            "sourceSha256": "c080b11cf8a372f6a64844fd2acfcbb7ce0d48ef9d83633572889f6f0b7a5716",
             "request": {
                 "reference": "who",
                 "endpoint": "fictional-child-data",
@@ -217,8 +217,8 @@
         {
             "name": "whoFemaleWeight",
             "description": "who female weight, age 0-20",
-            "measurementCount": 5,
-            "sourceSha256": "212a3558038616231d7d46904f9557cd303da3b525bbb75203478f3fb8626425",
+            "measurementCount": 6,
+            "sourceSha256": "3ee7cfae6ebf1c3ac2d4ff6a78c560f00aa485267673f17d538aa60070549b87",
             "request": {
                 "reference": "who",
                 "endpoint": "fictional-child-data",
@@ -240,8 +240,8 @@
         {
             "name": "whoFemaleBmi",
             "description": "who female bmi, age 0-20",
-            "measurementCount": 9,
-            "sourceSha256": "c0ea34bb3cfc7f7c212ba1ee7b8b1796eacb469c536bacc0b2c813af88fb2b56",
+            "measurementCount": 10,
+            "sourceSha256": "68da22356684f0e5ae06e093b56dbe0c938f899b6e590f556abd5f19e184f3af",
             "request": {
                 "reference": "who",
                 "endpoint": "fictional-child-data",
@@ -263,8 +263,8 @@
         {
             "name": "whoFemaleOfc",
             "description": "who female ofc, age 0-20",
-            "measurementCount": 2,
-            "sourceSha256": "3137e8d91074ec2fbcc2f6844966b0fb075afa19b9c31bc5364b8276b98df320",
+            "measurementCount": 3,
+            "sourceSha256": "28f107581fb29725a76bd5e951aada34b0701eb5ba5ee3048843149760aa852e",
             "request": {
                 "reference": "who",
                 "endpoint": "fictional-child-data",
@@ -286,8 +286,8 @@
         {
             "name": "whoMaleHeight",
             "description": "who male height, age 0-20",
-            "measurementCount": 9,
-            "sourceSha256": "2381f89c94d5476a062f0c83ad0b0e0608fc62d12d1e728969c11bb430c03568",
+            "measurementCount": 10,
+            "sourceSha256": "7373935e26ab201d8a0811e5cbdf7b0b2af6638c0f7c3f58b7df09bcd14471c7",
             "request": {
                 "reference": "who",
                 "endpoint": "fictional-child-data",
@@ -309,8 +309,8 @@
         {
             "name": "whoMaleWeight",
             "description": "who male weight, age 0-20",
-            "measurementCount": 5,
-            "sourceSha256": "bc2bd32cccba9f658b60cdeeb0412b849f166299e9c10c01cce8d8f108669db1",
+            "measurementCount": 6,
+            "sourceSha256": "bc0bc39a471d8c3f15465bc03cb9a89e0bf3a622104f59a3713a55cbfe9481a8",
             "request": {
                 "reference": "who",
                 "endpoint": "fictional-child-data",
@@ -332,8 +332,8 @@
         {
             "name": "whoMaleBmi",
             "description": "who male bmi, age 0-20",
-            "measurementCount": 9,
-            "sourceSha256": "befea4d24935601703029b6a25ea5012fcd40a70bab2cc0b2cd95c72633f0b6f",
+            "measurementCount": 10,
+            "sourceSha256": "739bdc0d8ad8b761d5e15afb92d5966d39be2eed45919bc675d5aa04fd1cede4",
             "request": {
                 "reference": "who",
                 "endpoint": "fictional-child-data",
@@ -355,8 +355,8 @@
         {
             "name": "whoMaleOfc",
             "description": "who male ofc, age 0-20",
-            "measurementCount": 2,
-            "sourceSha256": "8baf1346ba7b8a770ae227734581d275fde7f61471e22596c67bfeb29fba6f6c",
+            "measurementCount": 3,
+            "sourceSha256": "7d41e7799cc84a834cccdf30cd656e73abcacd7047344a8212189ebad9e40288",
             "request": {
                 "reference": "who",
                 "endpoint": "fictional-child-data",
@@ -379,7 +379,7 @@
             "name": "cdcFemaleHeight",
             "description": "cdc female height, age 0-20",
             "measurementCount": 10,
-            "sourceSha256": "9e8cf4ab3b6c89dfe99bd3b78cf330713629f88ec8e73a377a4708a905ada993",
+            "sourceSha256": "c489a8fc9ea538944865a53ec34c309ff537a6d26a70354af395f3e117f45c60",
             "request": {
                 "reference": "cdc",
                 "endpoint": "fictional-child-data",
@@ -402,7 +402,7 @@
             "name": "cdcFemaleWeight",
             "description": "cdc female weight, age 0-20",
             "measurementCount": 10,
-            "sourceSha256": "75f27716dad96acfd04c8a863fe66194d54385ac8cbeb5012d39b2ac1ea34466",
+            "sourceSha256": "d3ee093f44f528690538bed69d1811bd62dc412487f9897ac0a3e3dc153a9cbe",
             "request": {
                 "reference": "cdc",
                 "endpoint": "fictional-child-data",
@@ -425,7 +425,7 @@
             "name": "cdcFemaleBmi",
             "description": "cdc female bmi, age 0-20",
             "measurementCount": 9,
-            "sourceSha256": "1983a4a08b05ef7168eeedcb5a2a643745836bff5c9b6353bc165939049f4d31",
+            "sourceSha256": "0eb34560b6a0db408f77fa6a35a0c50b489a7aa6357e838c818382e795825626",
             "request": {
                 "reference": "cdc",
                 "endpoint": "fictional-child-data",
@@ -448,7 +448,7 @@
             "name": "cdcFemaleOfc",
             "description": "cdc female ofc, age 0-20",
             "measurementCount": 2,
-            "sourceSha256": "bcaf2ccfbac28b779957acb0750347118b78c47c2be450fee817bc23682d7b69",
+            "sourceSha256": "91d2290fe0a5ca07c0b2f289c0da8a6a3f121ec59d5a3efe505c0cec2301d510",
             "request": {
                 "reference": "cdc",
                 "endpoint": "fictional-child-data",
@@ -471,7 +471,7 @@
             "name": "cdcMaleHeight",
             "description": "cdc male height, age 0-20",
             "measurementCount": 10,
-            "sourceSha256": "a1bede86f93a389a2fd37e569c211d28395547945c59b827cea4cc808eb00770",
+            "sourceSha256": "2056adb8485dc8be8339d737b3b4cfbf009cc50dd8404f2a2cd249dd2c6fb096",
             "request": {
                 "reference": "cdc",
                 "endpoint": "fictional-child-data",
@@ -494,7 +494,7 @@
             "name": "cdcMaleWeight",
             "description": "cdc male weight, age 0-20",
             "measurementCount": 10,
-            "sourceSha256": "c6b25e785a0e8014e204f8ffac0db95f2fe8c808bbe50d887cda582a3fa73453",
+            "sourceSha256": "1fc8c78ce9e2d89514b69d10ca0d3b7bf68598e911ad880bfb5aa4d5898734d9",
             "request": {
                 "reference": "cdc",
                 "endpoint": "fictional-child-data",
@@ -517,7 +517,7 @@
             "name": "cdcMaleBmi",
             "description": "cdc male bmi, age 0-20",
             "measurementCount": 9,
-            "sourceSha256": "92583fff0bd14a45eb43d72ad7a33b728955543a5ac49c086ed9fa8a33f95227",
+            "sourceSha256": "4ce7084061a221cade4207bec1f7f07162a330bc8d0e25f5da5fad443cdaf90e",
             "request": {
                 "reference": "cdc",
                 "endpoint": "fictional-child-data",
@@ -540,7 +540,7 @@
             "name": "cdcMaleOfc",
             "description": "cdc male ofc, age 0-20",
             "measurementCount": 2,
-            "sourceSha256": "88fdf5c1c0b886e6dc58bef80ab5a80f35eb82e431dc58c4cce304f3e6312b54",
+            "sourceSha256": "0956b1b35444d04222b770490d886a674f7a1dd2b08f1d99af8a67c73735454d",
             "request": {
                 "reference": "cdc",
                 "endpoint": "fictional-child-data",
@@ -563,7 +563,7 @@
             "name": "trisomy21FemaleHeight",
             "description": "trisomy-21 female height, age 0-20",
             "measurementCount": 10,
-            "sourceSha256": "f1990357369168b0931648769986d352974e5358b84658e4ca3c39015da63fbc",
+            "sourceSha256": "1e88e171795dd6de135a3a50627ff351e577c3e32619bad29eb61ee8bd871937",
             "request": {
                 "reference": "trisomy-21",
                 "endpoint": "fictional-child-data",
@@ -586,7 +586,7 @@
             "name": "trisomy21FemaleWeight",
             "description": "trisomy-21 female weight, age 0-20",
             "measurementCount": 10,
-            "sourceSha256": "6601baee35fe5b93f1babb472b76d7ecb16ad87bd7536106c4f568d750d1490c",
+            "sourceSha256": "b691186f8af2f0a21008e6880cbc0f6f7382bff9956e953257ad146fb4f64fa7",
             "request": {
                 "reference": "trisomy-21",
                 "endpoint": "fictional-child-data",
@@ -609,7 +609,7 @@
             "name": "trisomy21FemaleBmi",
             "description": "trisomy-21 female bmi, age 0-20",
             "measurementCount": 10,
-            "sourceSha256": "a5b6f3ffa909f3fa835d5cfdb58420a0d209a46d13c598f90593f82052e9bb9b",
+            "sourceSha256": "f3add2f85dcdf91e6f2d53ae7a49601c47f191e723cf6bde1cfa3b7465c7c2a4",
             "request": {
                 "reference": "trisomy-21",
                 "endpoint": "fictional-child-data",
@@ -632,7 +632,7 @@
             "name": "trisomy21FemaleOfc",
             "description": "trisomy-21 female ofc, age 0-20",
             "measurementCount": 10,
-            "sourceSha256": "38df6f85bd1b1bc68772adad01a68241846fce86d8af2e38c26f0f4815c9d662",
+            "sourceSha256": "dc235d116aa44ced4286a49d48e69478894b89f6685950be27813ce29a14188e",
             "request": {
                 "reference": "trisomy-21",
                 "endpoint": "fictional-child-data",
@@ -655,7 +655,7 @@
             "name": "trisomy21MaleHeight",
             "description": "trisomy-21 male height, age 0-20",
             "measurementCount": 10,
-            "sourceSha256": "66ce28b300182dd60b8f0f490d9948a953f0ea15e011cc3af32ac44e2ae7daa4",
+            "sourceSha256": "899e2ef3501a7f78c0fa9023657f49cb977fd4c416eb362fb8b1d6680441bb8f",
             "request": {
                 "reference": "trisomy-21",
                 "endpoint": "fictional-child-data",
@@ -678,7 +678,7 @@
             "name": "trisomy21MaleWeight",
             "description": "trisomy-21 male weight, age 0-20",
             "measurementCount": 10,
-            "sourceSha256": "c046d6ea776ea4694bfa3a144022618256f73dab051714bf05e34e91b443ed31",
+            "sourceSha256": "bea7e8205b1c3f2cdda8abd151c4312a7e577d823394d611f6aae861b8a8f207",
             "request": {
                 "reference": "trisomy-21",
                 "endpoint": "fictional-child-data",
@@ -701,7 +701,7 @@
             "name": "trisomy21MaleBmi",
             "description": "trisomy-21 male bmi, age 0-20",
             "measurementCount": 10,
-            "sourceSha256": "bfc999b308460e18f768b83ce6783129a03ee0066c2a681757feac14da94b8f1",
+            "sourceSha256": "d2cea9d2634d357a885e36ec63692919db4471ef4343349bd95b8c79fbfb9c28",
             "request": {
                 "reference": "trisomy-21",
                 "endpoint": "fictional-child-data",
@@ -724,7 +724,7 @@
             "name": "trisomy21MaleOfc",
             "description": "trisomy-21 male ofc, age 0-20",
             "measurementCount": 10,
-            "sourceSha256": "3c4b36f4d1b2489f9936e064709b296dd0dfe4b56d5b9dbecb6331cd71005d5e",
+            "sourceSha256": "e8dc6ea0284cced53cdf3f1cdb0497f6903adcdc34d0ffdcc5fc25700ad2a662",
             "request": {
                 "reference": "trisomy-21",
                 "endpoint": "fictional-child-data",
@@ -747,7 +747,7 @@
             "name": "trisomy21AapFemaleHeight",
             "description": "trisomy-21-aap female height, age 0-20",
             "measurementCount": 9,
-            "sourceSha256": "ea1f85478121d8077ccbd01cd4809683b6dd13dea8d986f3b1195b6c96f068ae",
+            "sourceSha256": "ffdcd7271b37b6ae8be134ea544ca2c8c8c453d636966f9812ad21889adc5ab2",
             "request": {
                 "reference": "trisomy-21-aap",
                 "endpoint": "fictional-child-data",
@@ -770,7 +770,7 @@
             "name": "trisomy21AapFemaleWeight",
             "description": "trisomy-21-aap female weight, age 0-20",
             "measurementCount": 10,
-            "sourceSha256": "e78bbfd1becc2356531f7bea31d98618d234063cb9df683aa883ac28a36e317d",
+            "sourceSha256": "c8cb2a0152ae52ea934c75b47fb7794ff1579941b5e03aa377af4fdeed52d83d",
             "request": {
                 "reference": "trisomy-21-aap",
                 "endpoint": "fictional-child-data",
@@ -793,7 +793,7 @@
             "name": "trisomy21AapFemaleBmi",
             "description": "trisomy-21-aap female bmi, age 0-20",
             "measurementCount": 9,
-            "sourceSha256": "03bbf08823494772fe848e9d986f7da9de7813a6a92d0059a211eb52330d0274",
+            "sourceSha256": "0df4338d0fda1b7bdf7a11516d955d551f1d387a9d27557bbfbf8a5897e82e76",
             "request": {
                 "reference": "trisomy-21-aap",
                 "endpoint": "fictional-child-data",
@@ -816,7 +816,7 @@
             "name": "trisomy21AapFemaleOfc",
             "description": "trisomy-21-aap female ofc, age 0-20",
             "measurementCount": 9,
-            "sourceSha256": "92c5099f2fb3da89a183dd67e57e889b219121931f57049ac379f51ec7b2355e",
+            "sourceSha256": "98ce27a7563994666cfe0c838ba888600dc5257f0d2c78ee51d1d5263b0f2e18",
             "request": {
                 "reference": "trisomy-21-aap",
                 "endpoint": "fictional-child-data",
@@ -839,7 +839,7 @@
             "name": "trisomy21AapMaleHeight",
             "description": "trisomy-21-aap male height, age 0-20",
             "measurementCount": 9,
-            "sourceSha256": "871520435d8b601f7941d35aca92ec4d1bdcb54593858350ede6bfb4a1ee6504",
+            "sourceSha256": "a33ee59475a3f24480db990528fa531f40dabefa9675f30ff661177f6e73ca3f",
             "request": {
                 "reference": "trisomy-21-aap",
                 "endpoint": "fictional-child-data",
@@ -862,7 +862,7 @@
             "name": "trisomy21AapMaleWeight",
             "description": "trisomy-21-aap male weight, age 0-20",
             "measurementCount": 10,
-            "sourceSha256": "c36215f4b7934aad25d07c581f283bacaf56ef92b561210c4203d73109155db8",
+            "sourceSha256": "71b0ce7ab2c2c614e10be7c07ea25966612607ef04447aa074e65d84627ff46e",
             "request": {
                 "reference": "trisomy-21-aap",
                 "endpoint": "fictional-child-data",
@@ -885,7 +885,7 @@
             "name": "trisomy21AapMaleBmi",
             "description": "trisomy-21-aap male bmi, age 0-20",
             "measurementCount": 9,
-            "sourceSha256": "dee2bcd74cc5c810d54c2244e3d83492c7e32278eb9cf493d46abe35a4622649",
+            "sourceSha256": "dbb3168c743a914c9d91136cca786700b6d2e15835e12d09b3be08e5f249f602",
             "request": {
                 "reference": "trisomy-21-aap",
                 "endpoint": "fictional-child-data",
@@ -908,7 +908,7 @@
             "name": "trisomy21AapMaleOfc",
             "description": "trisomy-21-aap male ofc, age 0-20",
             "measurementCount": 9,
-            "sourceSha256": "d22c3dd7f383cdfa6b239df5c2298c81f5c9342ffff3bfe4482d5d58eef57576",
+            "sourceSha256": "17bbed486109d3a6bf4a5b06c49eb3ead1f04b1e23782e681b31003d2865066c",
             "request": {
                 "reference": "trisomy-21-aap",
                 "endpoint": "fictional-child-data",
@@ -931,7 +931,7 @@
             "name": "turnerFemaleHeight",
             "description": "turner female height, age 0-20",
             "measurementCount": 9,
-            "sourceSha256": "1cb495ab63a05136227116a5001983b3979c8379c12656dee4fde974fbe6c696",
+            "sourceSha256": "46ddeef31e616b63116a8bed38d862fc9f1f0e20a857140818c484c112276fb8",
             "request": {
                 "reference": "turner",
                 "endpoint": "fictional-child-data",
@@ -954,7 +954,7 @@
             "name": "ukWhoFemaleWeightPreterm22",
             "description": "22-week preterm girl, weight, first year (gestational correction and lollipops)",
             "measurementCount": 12,
-            "sourceSha256": "e57b1fb7dd24ce0319029655be30f76fc6ac1931be44a4359293b915f9cf2a11",
+            "sourceSha256": "8bdafc13ee3a76464e72c22ed0a7bfb41f28e322b6521ff11ef233a3a6111e93",
             "request": {
                 "reference": "uk-who",
                 "endpoint": "fictional-child-data",
@@ -977,7 +977,7 @@
             "name": "ukWhoMaleHeightPreterm30",
             "description": "30-week preterm boy, height, first two years",
             "measurementCount": 12,
-            "sourceSha256": "50ef6f3f6bc0622f3bfba3305fb5045beb373b75b99c93e702d84185f0609f7e",
+            "sourceSha256": "1d55b3a5c5183a4db60c68e512f9b15bdb331d8a2cfa6345e7c4b4dc8ae7d65f",
             "request": {
                 "reference": "uk-who",
                 "endpoint": "fictional-child-data",
@@ -1000,7 +1000,7 @@
             "name": "ukWhoFemaleHeightBoneAgeEvent",
             "description": "Single measurement carrying bone age and an event annotation",
             "measurementCount": 1,
-            "sourceSha256": "abc9eb726d8aa7e01dc6c958357d67f811f78b1ffb5dd8f8deecb350d773222d",
+            "sourceSha256": "d721005f503380965cbf417c06ed6770b26bd26eb211482502aae4a7736665e3",
             "request": {
                 "reference": "uk-who",
                 "endpoint": "calculation",
@@ -1025,7 +1025,7 @@
             "name": "ukWhoFemaleHeightDuplicates",
             "description": "Two identical observations for the allowDuplicates rendering path",
             "measurementCount": 2,
-            "sourceSha256": "4b368badef01899c6566daa71989f6d13fb955e712595a62e8100780e809896a",
+            "sourceSha256": "a1ed80636a648affb15e1f7b5e432a67f42c8002ae8ae02422b672ba6a55e955",
             "request": {
                 "reference": "uk-who",
                 "endpoint": "bulk-calculation",
