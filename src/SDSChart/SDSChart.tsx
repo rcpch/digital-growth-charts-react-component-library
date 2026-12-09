@@ -50,7 +50,7 @@ import { getDomainsAndData, getVisibleData } from '../functions/getDomainsAndDat
 import xAxisLabel from '../functions/xAxisLabel';
 import tailoredXTickValues from '../functions/tailoredXTickValues';
 import defaultToggles from '../functions/defaultToggles';
-import { sdsTooltipText } from '../functions/sdsTooltipText';
+import { sdsTooltipText, SDS_TERM_AREA_NAME } from '../functions/sdsTooltipText';
 import { generateMidParentalHeightSDSData } from '../functions/generateMidParentalHeightSDSData';
 import { symbolForMeasurementType } from '../functions/symbolForMeasurementType';
 import { selectedMeasurementMethods } from '../functions/buildListOfMeasurementMethods';
@@ -338,7 +338,9 @@ const SDSChart: React.FC<SDSChartProps> = ({
                 >
                     {
                         /* Term child shaded area: */
-                        termAreaData !== null && <VictoryArea style={styles.termArea} data={termAreaData} />
+                        termAreaData !== null && (
+                            <VictoryArea name={SDS_TERM_AREA_NAME} style={styles.termArea} data={termAreaData} />
+                        )
                     }
                     {/* X axis: */}
                     <VictoryAxis
