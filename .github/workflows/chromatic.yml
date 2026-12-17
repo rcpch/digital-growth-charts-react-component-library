@@ -25,7 +25,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Run Chromatic
-        uses: chromaui/action@7a465b13039e8ea0d067a1808b0e364edcfab201 # latest
+        uses: chromaui/action@fadcb6a5065f7ae06c433f5f13edd4aad5184bdd # latest
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           exitZeroOnChanges: true
