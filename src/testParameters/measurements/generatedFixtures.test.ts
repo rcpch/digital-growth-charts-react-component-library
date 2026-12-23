@@ -90,7 +90,7 @@ describe('API-generated measurement fixtures', () => {
 
     it('records the exact server and calculation-engine revisions', () => {
         expect(manifest.server.revision).toMatch(/^[0-9a-f]{40}$/);
-        expect(manifest.calculationEngine.name).toBe('rcpchgrowth');
+        expect(manifest.calculationEngine.name).toBe('rcpch/rcpchgrowth-python');
         expect(manifest.calculationEngine.version).toBeTruthy();
         expect(manifest.calculationEngine.commit).toMatch(/^[0-9a-f]{40}$/);
     });
