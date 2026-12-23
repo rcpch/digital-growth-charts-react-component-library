@@ -14,11 +14,10 @@ if ! command -v python3 >/dev/null 2>&1; then
 fi
 
 venv_dir="chart-data-generation/.venv"
-if [[ ! -d "$venv_dir" ]]; then
+if [[ ! -x "$venv_dir/bin/python" ]]; then
     python3 -m venv "$venv_dir"
 fi
 
-"$venv_dir/bin/pip" install --quiet --upgrade pip
-"$venv_dir/bin/pip" install --quiet -r chart-data-generation/requirements.txt
+"$venv_dir/bin/python" -m pip install --disable-pip-version-check --quiet -r chart-data-generation/requirements.txt
 
 exec "$venv_dir/bin/python" chart-data-generation/generate.py "$@"

@@ -38,7 +38,7 @@ Rendering flow: consumer props → `RCPCHChart` (styles, validation, provenance 
 ## Core Invariants
 
 - **This library plots, it does not calculate.** Do not add SDS, centile, percentage-of-median or age-correction arithmetic. If a value is missing from the chart, the fix is either a rendering fix here or a contract change in the API, never a local calculation.
-- **Everything under `src/chartdata/` is generated clinical reference data**, produced from a pinned `rcpchgrowth` release by `s/generate-chart-data` (see [spec/roadmap.md](spec/roadmap.md)). Never hand-edit the data files. Regenerate only with `s/generate-chart-data` against an explicitly chosen `rcpchgrowth` version, then review the diff (magnitude, affected references/ages, and why) before committing - a large or unexplained diff is a signal to stop and check with a maintainer, not to commit it. Do not delete the retained `_old` variants without maintainer sign-off.
+- **Treat `src/chartdata/` as clinical reference data.** Only CDC height and weight are reproducible with [the pinned generator](chart-data-generation/README.md). Never hand-edit the curves. Check the magnitude, affected ages and cause of each difference. Stop for maintainer review on any large or unexplained difference. All other files, including the retained `_old` variants, require explicit maintainer approval before changes.
 - **Everything under `src/testParameters/measurements/generated/`, including `manifest.json`, is a generated artefact.** Never hand-edit it. Regenerate only with `s/generate-fixtures` against a pinned provenance-aware server, then review the manifest and fixture diff before committing.
 - **`Measurement` in `src/interfaces/RCPCHMeasurementObject.ts` mirrors the API response.** Changing it is a cross-repository contract change: coordinate with `digital-growth-charts-server` and re-run its compatibility tests.
 - **Preserve provenance behaviour.** Measurements whose provenance does not match the displayed reference are suppressed; measurements with no provenance are legacy and must continue to render. Do not "fix" this by requiring provenance or by silently suppressing more data. See `src/functions/checkMeasurementProvenance.ts` and hazard `rcpch/digital-growth-charts-documentation#174`.
@@ -51,8 +51,7 @@ Rendering flow: consumer props → `RCPCHChart` (styles, validation, provenance 
 - `s/test` - run the full Jest suite. Accepts Jest options, for example `s/test --runInBand CentileChart.test.tsx`.
 - `s/storybook` - run Storybook locally for visual review.
 - `s/generate-fixtures` - regenerate measurement fixtures from a locally running, pinned API server.
-- `s/generate-chart-data` - regenerate `src/chartdata/` from a pinned `rcpchgrowth` release. Review the diff before committing.
-- `s/generate-chart-data` - regenerate `src/chartdata/` from a pinned `rcpchgrowth` release.
+- `s/generate-chart-data --check` - compare the four mapped CDC charts with pinned `rcpchgrowth` output. Omit `--check` to regenerate those files locally.
 - `npm run build` - full Rollup build; run it for anything that could affect bundling, types or the public entry point.
 - `npm run prettier:write` - apply formatting.
 
@@ -88,7 +87,7 @@ jsdom tests cannot prove that a chart looks right. Anything that changes renderi
 
 ## Approval Required
 
-Ask a maintainer before hand-editing `src/chartdata/` (regeneration via `s/generate-chart-data` is expected, not exceptional, but review the diff before committing), regenerating committed fixtures, changing the `Measurement` contract, bumping this package's version, publishing a GitHub release (which publishes to npm), deleting branches, force-pushing, changing secrets, or bypassing branch protection.
+Ask a maintainer before committing changes to clinical curves in `src/chartdata/`, regenerating committed fixtures, changing the `Measurement` contract, bumping this package's version, publishing a GitHub release (which publishes to npm), deleting branches, force-pushing, changing secrets, or bypassing branch protection.
 
 ## Cross-Repository Context
 
