@@ -3,7 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react-webpack5';
 
 import RCPCHChart from './RCPCHChart';
 import type { RCPCHChartProps } from './RCPCHChart.types';
-import { ukWhoFemaleBmi, ukWhoMaleBmi, ukWhoMaleWeight } from '../testParameters/measurements/generated';
+import { cdcMaleWeight, ukWhoFemaleBmi, ukWhoMaleBmi, ukWhoMaleWeight } from '../testParameters/measurements/generated';
+import { cdcOFCGirl } from '../testParameters/measurements/cdcOFCGirls';
 import { prematureGirlOverThreeHeight } from '../testParameters/measurements/prematureGirlOverThreeHeight';
 import { ukwhoBMIBoyHigh } from '../testParameters/measurements/ukwhoBMIBoyHigh';
 import { twoToEight } from '../testParameters/measurements/twoToEight';
@@ -132,6 +133,27 @@ export const UkWhoMaleWeightTermStrip: Story = {
         sex: 'male',
         measurements: { weight: [ukWhoMaleWeight[0]] },
         theme: 'tanner1',
+    },
+};
+
+export const CdcMaleInfantWeight: Story = {
+    name: 'CDC / Male / Weight / Infant window',
+    args: {
+        title: 'CDC male infant weight',
+        reference: 'cdc',
+        sex: 'male',
+        measurementMethod: 'weight',
+        measurements: { weight: [cdcMaleWeight[0]] },
+    },
+};
+
+export const CdcFemaleHeadCircumferenceAfterTwo: Story = {
+    name: 'CDC / Female / Head circumference / After age two',
+    args: {
+        title: 'CDC female head circumference after age two',
+        reference: 'cdc',
+        measurementMethod: 'ofc',
+        measurements: { ofc: cdcOFCGirl.slice(-2) },
     },
 };
 

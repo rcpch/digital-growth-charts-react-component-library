@@ -1,6 +1,5 @@
 import { IPlottedCentileMeasurement } from '../interfaces/CentilesObject';
 import { Domains } from '../interfaces/Domains';
-import { labelAngle } from './labelAngle';
 
 export const CURVE_CHART_PADDING = 50;
 const MIN_FITTED_FONT_SIZE = 8;
@@ -115,12 +114,12 @@ export function layoutCurveLabels(
                     const after = window[i];
                     if (!isPoint(before) || !isPoint(after) || after.x <= before.x) continue;
                     const clipped = clipSegment(toPixel(before), toPixel(after), plot);
-                    if (clipped)
-                        segments.push({
-                            before: clipped[0],
-                            after: clipped[1],
-                            angle: labelAngle([before, after], 0, domains, width, height),
-                        });
+                    if (!clipped) continue;
+                    const [start, end] = clipped;
+                    // Use the same SVG coordinates as the label anchor. This
+                    // already accounts for padding, aspect ratio and the inverted y-axis.
+                    const radians = Math.atan2(end.y - start.y, end.x - start.x);
+                    segments.push({ before: start, after: end, angle: Math.round((radians * 180) / Math.PI) });
                 }
             });
             return { ...curve, segments };

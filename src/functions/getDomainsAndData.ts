@@ -900,6 +900,9 @@ function getRelevantDataSets(
             cdcData = sex == 'male' ? cdcWeightMaleCentileData.centile_data : cdcWeightFemaleCentileData.centile_data;
         } else if (measurementMethod === 'ofc') {
             cdcData = sex == 'male' ? cdcOFCMaleCentileData.centile_data : cdcOFCFemaleCentileData.centile_data;
+            // Both CDC windows contain the same birth-to-three OFC curves.
+            // Use one set for the lines, labels and tooltips, even after age two.
+            return [cdcData[0].cdc_infant[sex].ofc];
         } else if (measurementMethod === 'bmi') {
             cdcData = sex == 'male' ? cdcBMIMaleCentileData.centile_data : cdcBMIFemaleCentileData.centile_data;
         }

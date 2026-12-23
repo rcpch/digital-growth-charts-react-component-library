@@ -1,6 +1,8 @@
-# Curve labels — issue #258
+# Curve labels - issue #258
 
-## Rendering decision
+## Proposed layout
+
+PR #259 is awaiting clinical review of legibility and the risk of associating a label with the neighbouring curve. The sizes below describe the current proposal.
 
 Centile labels and the SDS reference labels on UK-WHO BMI charts have no background. Their colour defaults to `axisStyle.tickLabelTextStyle.colour`, or black if unset. Consumers can override both through `customThemeStyles.centileStyle.centileTextStyle.colour`, without changing curve strokes. Rotation follows the rendered tangent. Labels sit slightly above their curves, rather than masking them.
 
@@ -17,7 +19,9 @@ SDS labels use explicit values such as `+3.33 SDS`, not ordinal suffixes.
 
 ## Safety and compatibility
 
-This changes annotation layout only. Reference data, measurement values, clinical calculations, curve geometry, provenance behaviour, existing public props, attribution and identity are unchanged. The optional `centileTextStyle.colour` setting is an additive extension to the existing theme API; overrides are isolated per chart rather than mutating shared theme defaults. Hidden labels do not hide curves or measurements. Labels remain in the exported SVG and retain the existing hide/show control.
+Labels and curves use the same reference windows. CDC infant height and weight start in the first window. Both CDC head circumference windows contain identical birth-to-three curves, so the chart selects the first copy even when all measurements are after age two. This avoids duplicate tooltips and keeps the curves visible in that age range.
+
+Reference data, measurement values, clinical calculations, provenance behaviour, attribution and identity are unchanged. The optional `centileTextStyle.colour` setting extends the existing theme API. Overrides are isolated per chart. Hidden labels do not hide curves or measurements. Labels remain in the exported SVG and retain the existing hide/show control.
 
 The separate SDS chart uses labelled y-axis ticks rather than this curve-label layout and is unchanged.
 
@@ -28,6 +32,7 @@ The focused `Visual regression/Curve endpoint labels` stories include:
 - UK-WHO preterm female height with bottom identity.
 - UK-WHO male term birth weight, including labels over the grey term strip.
 - UK-WHO high male BMI and female BMI life course.
+- CDC male infant weight and female head circumference after age two.
 - CDC female height and BMI, plus the reported WHO female height story, with closely spaced outer centiles.
 - Narrow height/BMI views and populated fixtures for zoom, pan, reset and label toggling.
 

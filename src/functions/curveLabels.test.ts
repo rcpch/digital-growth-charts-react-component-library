@@ -1,5 +1,4 @@
 import { curveLabelFontSize } from './curveLabelFontSize';
-import { labelAngle } from './labelAngle';
 import { LabelledCurve, layoutCurveLabels } from './layoutCurveLabels';
 import { Domains } from '../interfaces/Domains';
 
@@ -158,6 +157,23 @@ describe('layoutCurveLabels', () => {
         expect(narrow[0].angle).toBeLessThan(wide[0].angle);
     });
 
+    it('uses the local SVG slope at each end, including after zooming', () => {
+        const peak = {
+            ...curve(),
+            segments: [
+                [
+                    { x: 0, y: 0 },
+                    { x: 1, y: 1 },
+                    { x: 2, y: 0 },
+                ],
+            ],
+        };
+        const full = layout([peak], { x: [0, 2], y: [-1, 1] }, 600, 600);
+        const zoomed = layout([peak], { x: [0, 2], y: [-0.5, 0.5] }, 600, 600);
+        expect(full.map((label) => label.angle)).toEqual([-45, 45]);
+        expect(zoomed.map((label) => label.angle)).toEqual([-63, 63]);
+    });
+
     it('omits a whole column below the size floor, not just the crowded pair', () => {
         expect(layout([curve('25', 50), curve('75', 50.1), curve('99', 80)])).toEqual([]);
     });
@@ -227,22 +243,6 @@ describe('layoutCurveLabels', () => {
         expect(layout([curve()], { x: [0, 20], y: [0, 0] })).toEqual([]);
         expect(layout([curve()], domains, 110)).toEqual([]);
         expect(layout([curve()], domains, NaN)).toEqual([]);
-    });
-});
-
-describe('labelAngle', () => {
-    const line = [
-        { x: 0, y: 0 },
-        { x: 1, y: 1 },
-        { x: 2, y: 2 },
-    ];
-
-    it('uses the forward tangent at the left label position', () => {
-        expect(labelAngle(line, 0, { x: [0, 2], y: [0, 2] }, 100, 100)).toBe(-45);
-    });
-
-    it('uses the rendered x and y scales, not a raw data gradient', () => {
-        expect(labelAngle(line, 1, { x: [0, 4], y: [0, 2] }, 100, 100)).toBe(-63);
     });
 });
 

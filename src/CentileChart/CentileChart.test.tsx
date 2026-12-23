@@ -243,6 +243,8 @@ import { ukWhoMaleWeight } from '../testParameters/measurements/generated/ukWhoM
 import { ukWhoMaleHeightPreterm30 } from '../testParameters/measurements/generated/ukWhoMaleHeightPreterm30';
 import { cdcFemaleHeight } from '../testParameters/measurements/generated/cdcFemaleHeight';
 import { cdcFemaleOfc } from '../testParameters/measurements/generated/cdcFemaleOfc';
+import { cdcMaleWeight } from '../testParameters/measurements/generated/cdcMaleWeight';
+import { cdcOFCGirl } from '../testParameters/measurements/cdcOFCGirls';
 
 describe('All tests relate to rendering the centile lines in the height centile chart with no data.', () => {
     let props: CentileChartProps;
@@ -1665,6 +1667,27 @@ describe('CDC reference rendering (no licensed Fenton preterm segment)', () => {
         expect(screen.queryByTestId('reference-1-centile-50-measurement-height')).toBeInTheDocument();
     });
 
+    it.each([
+        { method: 'height', sex: 'female', measurements: cdcFemaleHeight },
+        { method: 'weight', sex: 'male', measurements: cdcMaleWeight },
+        { method: 'ofc', sex: 'female', measurements: cdcFemaleOfc },
+    ] as const)('labels the visible $method curves in the infant window', ({ method, sex, measurements }) => {
+        render(
+            <CentileChart
+                {...baseProps}
+                measurementMethod={method}
+                sex={sex}
+                childMeasurements={[measurements[0]]}
+                width={1000}
+                height={800}
+            />,
+        );
+
+        expect(screen.getByTestId(`reference-0-centile-50-measurement-${method}`)).toBeInTheDocument();
+        expect(screen.queryByTestId(`reference-1-centile-50-measurement-${method}`)).not.toBeInTheDocument();
+        expect(screen.getByTestId('curve-label-centile-50-right')).toBeInTheDocument();
+    });
+
     it('does not render a third reference segment', () => {
         const props: CentileChartProps = { ...baseProps, childMeasurements: cdcFemaleHeight };
         render(<CentileChart {...props} />);
@@ -1678,6 +1701,22 @@ describe('CDC reference rendering (no licensed Fenton preterm segment)', () => {
 
         expect(screen.queryByText('The chart could not be displayed')).not.toBeInTheDocument();
         expect(screen.queryAllByTestId('chronologicalMeasurementPoint').length).toBeGreaterThan(0);
+    });
+
+    it('keeps the single head circumference window when all measurements are after age two', () => {
+        render(
+            <CentileChart
+                {...baseProps}
+                measurementMethod="ofc"
+                childMeasurements={cdcOFCGirl.slice(-2)}
+                width={1000}
+                height={800}
+            />,
+        );
+
+        expect(screen.getAllByTestId(/^reference-0-centile-.*-measurement-ofc$/)).toHaveLength(7);
+        expect(screen.queryByTestId('reference-1-centile-50-measurement-ofc')).not.toBeInTheDocument();
+        expect(screen.getByTestId('curve-label-centile-50-right')).toBeInTheDocument();
     });
 
     it('suppresses the duplicate cdc_child segment for head circumference, which only supports age 0-3', () => {

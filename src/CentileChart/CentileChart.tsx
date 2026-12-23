@@ -120,7 +120,7 @@ function CentileChart({
 
     // save & destruct domains and data on initial render and when dependencies change
 
-    let { bmiSDSData, centileData, computedDomains, chartScaleType } = useMemo(
+    const { bmiSDSData, centileData, computedDomains, chartScaleType } = useMemo(
         () =>
             getDomainsAndData(
                 storedChildMeasurements,
@@ -140,6 +140,7 @@ function CentileChart({
             showCorrectedAge,
             showChronologicalAge,
             childMeasurements,
+            allowDuplicates,
         ],
     );
 
@@ -180,15 +181,7 @@ function CentileChart({
         if (!centileLabels) return [];
         const curves = new Map<string, LabelledCurve>();
         const addCurves = (windows: ICentile[][], kind: 'centile' | 'sds') => {
-            windows.forEach((window, index) => {
-                // Match the reference windows actually rendered below.
-                if (
-                    kind === 'centile' &&
-                    reference === 'cdc' &&
-                    (index === 0 || (measurementMethod === 'ofc' && index > 1))
-                ) {
-                    return;
-                }
+            windows.forEach((window) => {
                 window.forEach((curve) => {
                     const value = kind === 'centile' ? curve.centile : curve.sds;
                     if (!Number.isFinite(value) || !curve.data || curve.data.length < 2) return;
@@ -605,13 +598,6 @@ function CentileChart({
 
                     {centileData &&
                         centileData.map((referenceData, referenceIndex) => {
-                            if (reference === 'cdc' && measurementMethod === 'ofc' && referenceIndex > 0) {
-                                // CDC head circumference charting stops at age 3 (see the 'cdc'/'ofc'
-                                // case in getDomainsAndData.ts), so the cdc_child segment is out of
-                                // range here and would otherwise produce duplicate tooltips.
-                                return null;
-                            }
-
                             return (
                                 <VictoryGroup key={'centileDataBlock' + referenceIndex} name="centileLineGroup">
                                     {referenceData.map((centile: ICentile, centileIndex: number) => {
