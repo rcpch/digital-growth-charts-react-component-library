@@ -1,11 +1,34 @@
 import { Datum } from 'victory';
 
-export function sdsTooltipText(datum: Datum) {
+export const SDS_TERM_AREA_NAME = 'termArea';
+
+export function sdsTooltipText(datum: Datum): string | undefined {
     /*
     Returns tool tip labels for SDS charts.
+
+    The voronoi container offers every series that is not blacklisted, so this must cope with
+    points that are not complete measurements. Returning undefined draws no tooltip.
     */
+
+    // A measurement whose SDS is null (the reference has no data for it, for example below
+    // 23 weeks gestation in UK-WHO or BMI under 2 years in CDC) has no y position, and
+    // Victory's Flyout throws if asked to draw a tooltip for it.
+    if (datum.datum._y === null || datum.datum._y === undefined) {
+        return undefined;
+    }
+
+    // The shaded term area carries its own explanatory text, as on the centile chart.
+    if (datum.datum.childName === SDS_TERM_AREA_NAME) {
+        return datum.datum.l;
+    }
+
     if (datum.datum.childName === 'mid-parental-sds') {
         return `Midparental Height SDS: ${datum.datum.y > 0 ? '+' : ''}${Math.round(datum.datum.y * 1000) / 1000}`;
+    }
+
+    // Anything else that is not a measurement has nothing to describe.
+    if (!datum.datum.measurement_calculated_values || !datum.datum.measurement_dates) {
+        return undefined;
     }
     // use childName to identify if this is a corrected or chronological age
     const array = datum.datum.childName.split('-');

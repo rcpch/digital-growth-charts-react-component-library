@@ -11,9 +11,12 @@ jobs:
             contents: read
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-            - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v6
+              with:
+                persist-credentials: false
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
               with:
                   node-version: "22"
+                  package-manager-cache: false
                   registry-url: "https://registry.npmjs.org"
 
             - name: Ensure npm CLI >= 11.5.1
@@ -38,7 +41,7 @@ jobs:
                   echo "## SRI Hash" >> $GITHUB_STEP_SUMMARY
                   echo "For secure CDN usage with this release:" >> $GITHUB_STEP_SUMMARY
                   echo "\`\`\`html" >> $GITHUB_STEP_SUMMARY
-                  echo "<script src=\"https://cdn.jsdelivr.net/npm/@rcpch/digital-growth-charts-react-component-library@${{ github.event.release.tag_name }}/build/rcpch-digital-growth-charts.umd.min.js\"" >> $GITHUB_STEP_SUMMARY
+                  echo "<script src=\"https://cdn.jsdelivr.net/npm/@rcpch/digital-growth-charts-react-component-library@$GITHUB_REF_NAME/build/rcpch-digital-growth-charts.umd.min.js\"" >> $GITHUB_STEP_SUMMARY
                   echo "        integrity=\"$SRI_HASH\"" >> $GITHUB_STEP_SUMMARY
                   echo "        crossorigin=\"anonymous\"></script>" >> $GITHUB_STEP_SUMMARY
                   echo "\`\`\`" >> $GITHUB_STEP_SUMMARY

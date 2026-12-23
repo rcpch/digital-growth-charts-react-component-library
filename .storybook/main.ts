@@ -9,5 +9,6 @@ const config: StorybookConfig = {
         options: {},
     },
     docs: {},
+    storySorts: [{ order: ['Theme Builder 🎨', 'UK-WHO', 'CDC'] }],
 };
 export default config;
