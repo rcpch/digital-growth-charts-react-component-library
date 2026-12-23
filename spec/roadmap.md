@@ -2,7 +2,7 @@
 
 This roadmap tracks future product and domain work for the React component library. Engineering tasks remain in GitHub issues.
 
-Legend: [x] done, [~] in progress, [ ] not started
+Legend: [x] done, [~] in progress, [ ] not started. Items containing `Nightly-ready` may be taken by the scheduled maintenance routine under [spec/nightly.md](nightly.md).
 
 - [ ] **R1 - Make reference attribution consistently discoverable** - Review attribution placement at supported viewport sizes and ensure warnings, controls and chart height do not make required source information appear absent.
 - [ ] **R2 - Add reference-attribution conformance tests** - Cover every supported growth reference in centile and SDS charts, including exact text, links and responsive visibility.
