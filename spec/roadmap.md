@@ -4,6 +4,30 @@ This roadmap tracks future product and domain work for the React component libra
 
 Legend: [x] done, [~] in progress, [ ] not started
 
+## Clinical review worklist
+
+Before ticking an item, record the clinical reviewer’s name, date, decision, rationale and evidence here or in a linked discussion. Track implementation separately.
+
+### Decisions holding up pull requests
+
+- [ ] **R16 - At exactly two weeks, should UK90 or WHO supply the first infant point on UK-WHO height curves?** [PR #267](https://github.com/rcpch/digital-growth-charts-react-component-library/pull/267#issuecomment-8007131782) mixes the two conventions. Rounding the age selects UK90, while using the exact boundary can select WHO. [Ten points differ by up to 0.5035 cm](https://github.com/rcpch/digital-growth-charts-react-component-library/pull/267#issuecomment-8006792441). Agree one rule with the engine maintainers and check all nine centiles for both sexes before, at and after the join.
+- [ ] **R17 - What minimum size and placement let clinicians match each centile label to the right curve?** In [PR #259](https://github.com/rcpch/digital-growth-charts-react-component-library/pull/259#issuecomment-8007379430), girls’ CDC BMI labels in the life-course view shrank from 3 CSS pixels at desktop width (1,440 px) to 1.17 CSS pixels at phone width (390 px). Compare [labels on the line and just above it](https://github.com/rcpch/digital-growth-charts-react-component-library/pull/259#issuecomment-5855390157) for weight around term and crowded CDC curves. Review [Chromatic build 344](https://www.chromatic.com/build?appId=6732292d6f3624b0036f84b4&number=344) against [the original report](https://github.com/rcpch/digital-growth-charts-react-component-library/issues/258).
+
+### Existing charts
+
+- [ ] **R18 - When percentage median BMI is unavailable, should the tooltip omit the line or say “unavailable”?** [Issue #225](https://github.com/rcpch/digital-growth-charts-react-component-library/issues/225) shows how a missing result can appear as `0%`. Check both corrected and chronological age, including how to distinguish a reported zero from a missing value.
+- [ ] **R19 - Does the standalone WHO correction restore the expected curves at four years and one month?** The [age error in #224](https://github.com/rcpch/digital-growth-charts-react-component-library/issues/224) affects 88 series across eight files. The point after four years jumps back to three years and one month. When the curves are regenerated, check height, weight, BMI and head circumference for both sexes. Flag any other changes for separate review (R13).
+- [ ] **R20 - Which ages should the CDC head circumference curves use in early infancy?** The [first point after birth](../chart-data-generation/README.md#coverage) is at about seven days in the bundled charts and 15 days with `rcpchgrowth` 4.6.5. Check the source reference and the plotted curves for both sexes before extending the generator (R13).
+- [ ] **R21 - Which references beyond UK90 and UK-WHO, if any, should use Cole’s two-thirds SD spacing?** For charts labelled 2nd and 98th, compare [the proposal to use ±2 SD](https://github.com/rcpch/digital-growth-charts-react-component-library/pull/267#issuecomment-5867773355) with the literal centiles (about ±2.05 SD). Record the choice for each reference separately from the two-week decision (R16).
+- [ ] **R22 - How narrow can a chart be and still be read safely?** Agree a minimum width and how to keep labels, reference attribution and warnings legible below it. Check centile and SDS charts in narrow embeds and exports (R1, R2, R15).
+
+### Proposed uses
+
+- [ ] **R23 - Should [AAP Trisomy 21 charts](https://github.com/rcpch/digital-growth-charts-react-component-library/issues/140) show observations before the reference starts?** Height and head circumference curves start at one month. If birth observations are shown, how will clinicians know that no centile or SDS is available?
+- [ ] **R24 - Should [estimated heights or weights](https://github.com/rcpch/digital-growth-charts-react-component-library/issues/31) appear alongside measured values?** If so, how should clinicians distinguish them on screen and in an exported chart without relying on colour or a tooltip?
+
+## Planned and completed work
+
 - [ ] **R1 - Make reference attribution consistently discoverable** - Review attribution placement at supported viewport sizes and ensure warnings, controls and chart height do not make required source information appear absent.
 - [ ] **R2 - Add reference-attribution conformance tests** - Cover every supported growth reference in centile and SDS charts, including exact text, links and responsive visibility.
 - [ ] **R4 - Complete the Node 24 migration** - Resolve and close GitHub issue #227 after validating build, test, Storybook and publication workflows.
