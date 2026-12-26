@@ -2,7 +2,7 @@
 
 This roadmap tracks future product and domain work for the React component library. Engineering tasks remain in GitHub issues.
 
-Legend: [x] done, [~] in progress, [ ] not started
+Legend: [x] done, [~] in progress, [ ] not started. Items containing `Nightly-ready` may be taken by the scheduled maintenance routine under [spec/nightly.md](nightly.md).
 
 ## Clinical review worklist
 
