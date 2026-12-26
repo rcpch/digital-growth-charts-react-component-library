@@ -10,7 +10,6 @@ Before ticking an item, record the clinical reviewer’s name, date, decision, r
 
 ### Decisions holding up pull requests
 
-- [ ] **R16 - At exactly two weeks, should UK90 or WHO supply the first infant point on UK-WHO height curves?** [PR #267](https://github.com/rcpch/digital-growth-charts-react-component-library/pull/267#issuecomment-8007131782) mixes the two conventions. Rounding the age selects UK90, while using the exact boundary can select WHO. [Ten points differ by up to 0.5035 cm](https://github.com/rcpch/digital-growth-charts-react-component-library/pull/267#issuecomment-8006792441). Agree one rule with the engine maintainers and check all nine centiles for both sexes before, at and after the join.
 - [ ] **R17 - What minimum size and placement let clinicians match each centile label to the right curve?** In [PR #259](https://github.com/rcpch/digital-growth-charts-react-component-library/pull/259#issuecomment-8007379430), girls’ CDC BMI labels in the life-course view shrank from 3 CSS pixels at desktop width (1,440 px) to 1.17 CSS pixels at phone width (390 px). Compare [labels on the line and just above it](https://github.com/rcpch/digital-growth-charts-react-component-library/pull/259#issuecomment-5855390157) for weight around term and crowded CDC curves. Review [Chromatic build 344](https://www.chromatic.com/build?appId=6732292d6f3624b0036f84b4&number=344) against [the original report](https://github.com/rcpch/digital-growth-charts-react-component-library/issues/258).
 
 ### Existing charts
@@ -25,6 +24,14 @@ Before ticking an item, record the clinical reviewer’s name, date, decision, r
 
 - [ ] **R23 - Should [AAP Trisomy 21 charts](https://github.com/rcpch/digital-growth-charts-react-component-library/issues/140) show observations before the reference starts?** Height and head circumference curves start at one month. If birth observations are shown, how will clinicians know that no centile or SDS is available?
 - [ ] **R24 - Should [estimated heights or weights](https://github.com/rcpch/digital-growth-charts-react-component-library/issues/31) appear alongside measured values?** If so, how should clinicians distinguish them on screen and in an exported chart without relying on colour or a tooltip?
+
+### Recorded decisions
+
+- [x] **R16 - Use WHO 2006 from exactly two weeks for UK-WHO length.** Marcus Baw, 26 December 2026. The [RCPCH guidance](https://growth.rcpch.ac.uk/clinician/chart-information-health-staff/#reason-for-combining-uk-1990-and-who-2006) places the start of the WHO standard at two weeks. Use UK90 before 14 days of chart age and WHO for the first infant point at exactly 14 days, matching the [engine’s measurement calculation](https://github.com/rcpch/rcpchgrowth-python/blob/v4.6.5/rcpchgrowth/uk_who.py#L123-L133). Retain the UK90 endpoint at the same age to show the step between references.
+
+In component v7.7.4, a synthetic boy born at 40+0 weeks and measuring 47.1 cm at 14 days plotted above the 0.4th line while the WHO-based tooltip reported `<0.4`. The [rcpchgrowth 4.6.6 generator](https://github.com/rcpch/rcpchgrowth-python/pull/101) selects the reference at `14 / 365.25` years before rounding the plotted age and preserves both endpoints.
+
+The bundled curves still need updating in [PR #267](https://github.com/rcpch/digital-growth-charts-react-component-library/pull/267#issuecomment-8007131782). Check all nine centiles for both sexes before, at and after the join, including agreement between the plotted point and its tooltip.
 
 ## Planned and completed work
 
